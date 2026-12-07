@@ -1,11 +1,11 @@
 CC = g++
 TARGET = prog
 # PLATFORM: boj | mincoding | programmers | jungol
-# PLATFORM = boj
+PLATFORM = boj
 # PLATFORM = mincoding
-PLATFORM = programmers
+# PLATFORM = programmers
 # PLATFORM = jungol
-NUMBER = 42839.cpp
+NUMBER = 2557.java
 OPTION = -std=c++17 -o
 EXT = $(suffix $(NUMBER))
 LANG_DIR = $(patsubst .%,%,$(EXT))
@@ -17,12 +17,15 @@ SRC = $(PLATFORM)/$(NUMBER)
 endif
 FORM = form/form.$(PLATFORM)$(EXT)
 
+# input.txt가 있으면 입력으로 사용하고, 없으면 키보드로 입력
+INPUT = $(if $(wildcard input.txt),< input.txt)
+
 ifeq ($(EXT),.java)
 BUILD = javac -d out $(SRC)
-RUN = java -cp out Main
+RUN = java -cp out Main $(INPUT)
 else
 BUILD = $(CC) $(OPTION) $(TARGET) $(SRC)
-RUN = ./$(TARGET)
+RUN = ./$(TARGET) $(INPUT)
 endif
 
 $(TARGET) : $(SRC)
