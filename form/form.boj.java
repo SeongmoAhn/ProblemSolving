@@ -4,9 +4,10 @@ import java.io.*;
 class Main {
 
     public static void main(String[] args) throws IOException {
-        initInput(new BufferedReader(new InputStreamReader(System.in)));
+        initInput();
     }
 
-    static void initInput(BufferedReader br) throws IOException {
+    static void initInput() throws IOException {
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
     }
 }
